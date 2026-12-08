@@ -18,7 +18,7 @@ final class Random extends \DogCeoSDK\Client
     public function get(): \DogCeoSDK\DTOs\Random
     {
         /** @var \DogCeoSDK\DTOs\Random $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 
@@ -34,7 +34,7 @@ final class Random extends \DogCeoSDK\Client
     public function getByCount(int $count): \DogCeoSDK\DTOs\Random
     {
         /** @var \DogCeoSDK\DTOs\Random $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_COUNT), path: ['count' => $count]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_COUNT), path: ['count' => $count]);
         return $result;
     }
 }

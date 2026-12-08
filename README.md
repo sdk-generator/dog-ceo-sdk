@@ -83,7 +83,7 @@ try {
 
 - Every answer is `{"message": ..., "status": "success"}`; `message` is a picture URL, a list of them or the breed map, depending on the call.
 - Generated from what the capture shows: an endpoint not used in it is not in the SDK.
-- Version `0.1.0` is a first release: the API of the SDK follows the source description, and a regenerated one can rename classes. Pin a version.
+- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
 
 ## Documentation
 

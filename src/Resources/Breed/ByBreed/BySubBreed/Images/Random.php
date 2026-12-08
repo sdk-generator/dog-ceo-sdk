@@ -18,7 +18,7 @@ final class Random extends \DogCeoSDK\Client
     public function get(\DogCeoSDK\PathParams\Breed\ByBreed\BySubBreed\Images\Random $identifier): \DogCeoSDK\DTOs\Random
     {
         /** @var \DogCeoSDK\DTOs\Random $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier);
         return $result;
     }
 
@@ -34,7 +34,7 @@ final class Random extends \DogCeoSDK\Client
     public function getByCount(\DogCeoSDK\PathParams\Breed\ByBreed\BySubBreed\Images\Random\ByCount $identifier): \DogCeoSDK\DTOs\Random
     {
         /** @var \DogCeoSDK\DTOs\Random $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_COUNT), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET_BY_COUNT), path: $identifier);
         return $result;
     }
 }
