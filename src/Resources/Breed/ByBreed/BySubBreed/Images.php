@@ -18,7 +18,7 @@ final class Images extends \DogCeoSDK\Client
     public function get(\DogCeoSDK\PathParams\Breed\ByBreed\BySubBreed\Images $identifier): \DogCeoSDK\DTOs\Random
     {
         /** @var \DogCeoSDK\DTOs\Random $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier);
         return $result;
     }
 }

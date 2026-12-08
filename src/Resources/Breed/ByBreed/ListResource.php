@@ -18,7 +18,7 @@ final class ListResource extends \DogCeoSDK\Client
     public function get(string $breed): \DogCeoSDK\DTOs\Random
     {
         /** @var \DogCeoSDK\DTOs\Random $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['breed' => $breed]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['breed' => $breed]);
         return $result;
     }
 }
