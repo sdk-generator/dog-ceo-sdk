@@ -16,7 +16,5 @@ DogCeoSDK::configure(new Configuration());
 echo json_encode(Random::getByCount(3)->message), "\n";       // three random pictures
 echo json_encode(Images::get('hound')->message), "\n";        // every hound picture
 
-$afghan = new SubBreed();
-$afghan->breed = 'hound';
-$afghan->subBreed = 'afghan';
+$afghan = new SubBreed(breed: 'hound', subBreed: 'afghan');
 echo json_encode(SubBreedRandom::get($afghan)->message), "\n";  // one Afghan hound

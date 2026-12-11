@@ -9,9 +9,6 @@ final class Images extends \DogCeoSDK\Client
     private const array GET = [
         'method' => 'GET',
         'path' => '/breed/{breed}/images',
-        'errors' => [
-            404 => '\\DogCeoSDK\\Responses\\Errors\\Breed\\ByBreed\\Images\\GetStatus404Response',
-        ],
         'errorResponses' => [
             404 => [
                 'type' => '\\DogCeoSDK\\Responses\\Errors\\Breed\\ByBreed\\Images\\GetStatus404Response',

@@ -53,9 +53,7 @@ final class RecordedAnswersTest extends TestCase
         self::assertCount(3, $pictures);
         self::assertIsArray(\DogCeoSDK\Breed\ByBreed\Images::get('hound')->message);
 
-        $afghan = new \DogCeoSDK\PathParams\Breed\ByBreed\BySubBreed\Images\Random();
-        $afghan->breed = 'hound';
-        $afghan->subBreed = 'afghan';
+        $afghan = new \DogCeoSDK\PathParams\Breed\ByBreed\BySubBreed\Images\Random(breed: 'hound', subBreed: 'afghan');
         self::assertIsString(\DogCeoSDK\Breed\ByBreed\BySubBreed\Images\Random::get($afghan)->message);
         self::assertSame('success', \DogCeoSDK\Breeds\ListResource\All::get()->status);
         self::assertSame([
