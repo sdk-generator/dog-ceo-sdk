@@ -16,13 +16,13 @@ All breeds and sub-breeds, and random or full lists of pictures for any breed, f
 - **Generated from real traffic.** The Dog API publishes no machine-readable description; the generator read an HTTP Archive of real calls and found the breed, the sub-breed and the count in the paths (`/breed/{breed}/{subBreed}/images/random/{count}`).
 - Free API without a key: install and call.
 - **Generated from a recorded browser session (HAR), never edited by hand.** `src/` is produced by [sdk-generator](https://github.com/sdk-generator/sdk-generator) from the HTTP Archive (HAR) of real calls described in [contract/SOURCE.md](contract/SOURCE.md), on top of the shared [sdk-runtime](https://github.com/sdk-generator/sdk-runtime): when the source changes you regenerate, you do not patch.
-- **Typed end to end.** 11 operations and 6 typed request, answer and model classes. A request is a model whose fields are checked where you assign them (PHP 8.4 property hooks); an answer is a model; a list is a typed collection. PHPStan at the maximum level reports no error on the whole SDK.
+- **Typed end to end.** The 11 operations take typed path parameters and return an answer DTO with a `message` and `status`. The message holds a URL, a list of URLs or a breed map depending on the operation.
 - **One way to fail.** An HTTP answer the contract does not declare as success is an `ApiException` that keeps the raw response and, when the API documents it, the decoded error as a model. Network failures keep their own type.
 - **Production controls included.** PSR-18 HTTP client (Guzzle by default), timeouts (30 s / 10 s by default), retries with `Retry-After`, redirect policy, middleware and per-environment servers, all in one `Configuration` object.
 
 ## Install
 
-PHP 8.4 or later.
+PHP 8.4 or a later PHP 8 release.
 
 ```bash
 composer require sdk-generator/dog-ceo-sdk
@@ -32,6 +32,8 @@ composer require sdk-generator/dog-ceo-sdk
 
 ```php
 <?php
+require __DIR__ . '/vendor/autoload.php';
+
 use DogCeoSDK\Breed\ByBreed\BySubBreed\Images\Random as SubBreedRandom;
 use DogCeoSDK\Breed\ByBreed\Images;
 use DogCeoSDK\Breeds\Image\Random;
@@ -44,13 +46,13 @@ DogCeoSDK::configure(new Configuration());
 echo json_encode(Random::getByCount(3)->message), "\n";       // three random pictures
 echo json_encode(Images::get('hound')->message), "\n";        // every hound picture
 
-$afghan = new SubBreed();
-$afghan->breed = 'hound';
-$afghan->subBreed = 'afghan';
+$afghan = new SubBreed(breed: 'hound', subBreed: 'afghan');
 echo json_encode(SubBreedRandom::get($afghan)->message), "\n";  // one Afghan hound
 ```
 
 The same example is in [examples/quickstart.php](examples/quickstart.php). Every operation is listed in [docs/OPERATIONS.md](docs/OPERATIONS.md).
+
+Required path values are passed to the `PathParams` constructor for operations with multiple path parameters. Operations with one path parameter accept its scalar value. See the [operations catalog](docs/OPERATIONS.md) for each signature.
 
 ## What it covers
 

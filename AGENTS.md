@@ -12,7 +12,7 @@ Valen igual para un chat en local que para uno en la nube. Claude Code las lee a
 
 - Una tarea, una rama y un PR. No mezcles tareas distintas en la misma rama.
 - No abras un PR que dependa de una versión aún no publicada de otro repositorio. Prepáralo y pruébalo contra su rama, y ábrelo cuando esa versión esté publicada.
-- `VERSION` solo cambia para una publicación que el titular haya aprobado, con el trabajo terminado y probado. Fusionar ese cambio en `main` publica.
+- `VERSION` solo cambia para una publicación que el titular haya aprobado, con el trabajo terminado y probado. Fusionar ese cambio en `master` publica.
 - No se publican versiones intermedias: una línea de trabajo, una publicación.
 - Orden de publicación entre repositorios: typed-array, runtime, generador y, al final, los SDK. Nada de lo publicado depende de una rama.
 - Antes de decir que algo está publicado, comprueba el tag inmutable, la GitHub Release y que el workflow terminó. Nunca muevas un tag existente.

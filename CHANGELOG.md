@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.0]
+
+Regenerated the 11 operations from the same recorded contract with sdk-generator 4.0.0. Requires `sdk-generator/sdk-runtime ^3.0.0` and `sdk-generator/typed-array ^1.5.0`.
+
+Operations with multiple path parameters now require those values in the `PathParams` constructor, for example `new SubBreed(breed: 'hound', subBreed: 'afghan')`. Calls with a single path value still pass it as a scalar. See the [operations catalog](docs/OPERATIONS.md).
+
 ## [0.3.0] — 2026-12-08
 
 Regenerated from the same API contract with sdk-generator 3.0.0 and requires `sdk-generator/sdk-runtime ^2.1.0`. Operations now take separate body, query, header and cookie arguments where the contract declares them. Review signatures and generated input classes when upgrading. The [input migration guide](https://github.com/sdk-generator/sdk-generator/blob/v3.0.0/docs/SEPARATE_INPUTS.md) lists the new locations and examples.
