@@ -11,6 +11,10 @@ All breeds and sub-breeds, and random or full lists of pictures for any breed, f
 
 > Unofficial. Not affiliated with, endorsed by or supported by Dog CEO or the Dog API. See [NOTICE.md](NOTICE.md).
 
+## Runtime 4 preview
+
+See the [Runtime 4 breed and sub-breed example](docs/OPERATIONS.md#runtime-4-preview) for this branch. The rest of this guide describes version 0.4.0 on Runtime 3.
+
 ## Why this SDK
 
 - **Generated from real traffic.** The Dog API publishes no machine-readable description; the generator read an HTTP Archive of real calls and found the breed, the sub-breed and the count in the paths (`/breed/{breed}/{subBreed}/images/random/{count}`).

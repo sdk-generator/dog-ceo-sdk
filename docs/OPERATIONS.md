@@ -1,5 +1,23 @@
 # Dog CEO SDK for PHP: operations
 
+## Runtime 4 preview
+
+For a random photo, pass the breed and sub-breed together in a typed path. Single path parameters still accept a scalar, as in `BreedImagesApi::getByBreed('hound', $connector)`.
+
+```php
+use \DogCeoSDK\Api\BreedImagesRandomApi;
+use \DogCeoSDK\Path\BreedSubBreedPath;
+use \SDKRuntime\Connector;
+
+$connector = new Connector(BreedImagesRandomApi::SERVERS[0]['url'], http_errors: true);
+$path = new BreedSubBreedPath(['breed' => 'hound', 'subBreed' => 'afghan']);
+$photoUrl = BreedImagesRandomApi::getByBreedAndSubBreed($path, $connector)->message;
+```
+
+See the [generated API classes](../src/Api) and [offline tests](../Tests/RecordedAnswersTest.php).
+
+## Runtime 3 operations for 0.4.0
+
 11 operations. Each is a static method of a facade class (`DogCeoSDK\...`); configure the SDK once with `DogCeoSDK::configure()`, then call them. The same operations are available on a connection object: `Client::connect($configuration)->resource(Resources\...::class)`.
 
 | Operation | HTTP | Path | Call |

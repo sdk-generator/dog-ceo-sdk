@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Use the generated `Api` classes with a `Connector`. Pass grouped path variables in `BreedSubBreedPath` and catch `SDKRuntime\ApiException` for unknown breeds. See the [Runtime 4 breed and sub-breed example](docs/OPERATIONS.md#runtime-4-preview).
+
 ## [0.4.0]
 
 Regenerated the 11 operations from the same recorded contract with sdk-generator 4.0.0. Requires `sdk-generator/sdk-runtime ^3.0.0` and `sdk-generator/typed-array ^1.5.0`.

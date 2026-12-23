@@ -3,74 +3,67 @@ declare(strict_types=1);
 
 namespace SdkTests;
 
-use GuzzleHttp\Psr7\Response;
-use PHPUnit\Framework\TestCase;
-use Psr\Http\Client\ClientInterface;
-use Psr\Http\Message\RequestInterface;
-use Psr\Http\Message\ResponseInterface;
-use DogCeoSDK\Configuration;
-use DogCeoSDK\DogCeoSDK;
+use \DogCeoSDK\Api\{BreedImagesApi, BreedImagesRandomApi, BreedsImageRandomApi, BreedsListAllApi};
+use \DogCeoSDK\DogCeoSDK;
+use \DogCeoSDK\Path\BreedSubBreedPath;
+use \GuzzleHttp\Psr7\Response;
+use \PHPUnit\Framework\TestCase;
+use \Psr\Http\Message\RequestInterface;
+use \SDKClient\Transport\Transport;
+use \SDKRuntime\{ApiException, Connector};
 
-/** The SDK sends what the recorded session sent and reads what the API answered (`contract/dog-ceo.har`), with no network. */
+/** Replay the recorded HTTP exchanges from contract/dog-ceo.har. */
 final class RecordedAnswersTest extends TestCase
 {
     /** @var list<string> */
-    private static array $sent = [];
+    private array $sent = [];
+    private Connector $connector;
 
-    public static function setUpBeforeClass(): void
+    protected function setUp(): void
     {
         $archive = json_decode((string) file_get_contents(__DIR__ . '/../contract/dog-ceo.har'), true, 512, JSON_THROW_ON_ERROR);
         $answers = [];
         foreach ($archive['log']['entries'] as $entry) {
             $answers[$entry['request']['method'] . ' ' . $entry['request']['url']] = $entry['response'];
         }
-        $configuration = new Configuration();
-        $configuration->httpClient = new class ($answers) implements ClientInterface {
-            /** @param array<string, array<string, mixed>> $answers */
-            public function __construct(private array $answers) {}
 
-            public function sendRequest(RequestInterface $request): ResponseInterface
-            {
-                RecordedAnswersTest::record($request->getMethod() . ' ' . $request->getUri());
-                $answer = $this->answers[$request->getMethod() . ' ' . $request->getUri()] ?? null;
-                return $answer === null
-                    ? new Response(599, [], 'not recorded')
-                    : new Response($answer['status'], ['Content-Type' => $answer['content']['mimeType']], $answer['content']['text']);
-            }
-        };
-        DogCeoSDK::configure($configuration);
-    }
-
-    public static function record(string $call): void
-    {
-        self::$sent[] = $call;
+        $transport = $this->createStub(Transport::class);
+        $transport->method('send')->willReturnCallback(function (RequestInterface $request) use ($answers): Response {
+            $call = $request->getMethod() . ' ' . $request->getUri();
+            $this->sent[] = $call;
+            self::assertArrayHasKey($call, $answers);
+            $answer = $answers[$call];
+            return new Response($answer['status'], ['Content-Type' => $answer['content']['mimeType']], $answer['content']['text']);
+        });
+        $this->connector = new Connector(DogCeoSDK::SERVERS[0]['url'], http_errors: true, transport: $transport);
     }
 
     public function testBreedsSubBreedsAndCounts(): void
     {
-        $pictures = \DogCeoSDK\Breeds\Image\Random::getByCount(3)->message;
+        $pictures = BreedsImageRandomApi::getByCount(3, $this->connector)->message;
         self::assertIsArray($pictures);
         self::assertCount(3, $pictures);
-        self::assertIsArray(\DogCeoSDK\Breed\ByBreed\Images::get('hound')->message);
+        self::assertIsArray(BreedImagesApi::getByBreed('hound', $this->connector)->message);
 
-        $afghan = new \DogCeoSDK\PathParams\Breed\ByBreed\BySubBreed\Images\Random(breed: 'hound', subBreed: 'afghan');
-        self::assertIsString(\DogCeoSDK\Breed\ByBreed\BySubBreed\Images\Random::get($afghan)->message);
-        self::assertSame('success', \DogCeoSDK\Breeds\ListResource\All::get()->status);
+        $afghan = new BreedSubBreedPath(['breed' => 'hound', 'subBreed' => 'afghan']);
+        self::assertIsString(BreedImagesRandomApi::getByBreedAndSubBreed($afghan, $this->connector)->message);
+        self::assertSame('success', BreedsListAllApi::get($this->connector)->status);
         self::assertSame([
             'GET https://dog.ceo/api/breeds/image/random/3',
             'GET https://dog.ceo/api/breed/hound/images',
             'GET https://dog.ceo/api/breed/hound/afghan/images/random',
             'GET https://dog.ceo/api/breeds/list/all',
-        ], self::$sent);
+        ], $this->sent);
     }
 
     public function testAnUnknownBreedIsAnApiException(): void
     {
         try {
-            \DogCeoSDK\Breed\ByBreed\Images::get('notabreed');
+            BreedImagesApi::getByBreed('notabreed', $this->connector);
             self::fail('a 404 is not a success');
-        } catch (\SDKGenerator\Runtime\ApiException $e) {
-            self::assertSame(404, $e->response->status);
+        } catch (ApiException $error) {
+            self::assertSame(404, $error->response->getStatusCode());
+            self::assertSame('error', $error->error->status);
         }
     }
 }
