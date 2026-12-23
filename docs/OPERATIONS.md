@@ -1,5 +1,13 @@
 # Dog CEO SDK for PHP: operations
 
+## DTO imports
+
+In the Runtime 4 preview, named DTOs follow the schema hierarchy. Inline DTOs follow the route and HTTP verb. See [`Random`](../src/DTOs/Random.php) in this SDK.
+
+```php
+use \DogCeoSDK\DTOs\Random;
+```
+
 ## Runtime 4 preview
 
 For a random photo, pass the breed and sub-breed together in a typed path. Single path parameters still accept a scalar, as in `BreedImagesApi::getByBreed('hound', $connector)`.

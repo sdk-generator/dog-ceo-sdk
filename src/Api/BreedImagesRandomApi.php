@@ -5,7 +5,7 @@ namespace DogCeoSDK\Api;
 
 use \UnexpectedValueException;
 use \DogCeoSDK\DogCeoSDK;
-use \DogCeoSDK\DTO\Random;
+use \DogCeoSDK\DTOs\Random;
 use \DogCeoSDK\Path\{BreedCountPath, BreedCountSubBreedPath, BreedSubBreedPath};
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;

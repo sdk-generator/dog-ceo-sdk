@@ -13,6 +13,8 @@ All breeds and sub-breeds, and random or full lists of pictures for any breed, f
 
 ## Runtime 4 preview
 
+Import [`Random`](docs/OPERATIONS.md#dto-imports) from `DogCeoSDK\DTOs`.
+
 See the [Runtime 4 breed and sub-breed example](docs/OPERATIONS.md#runtime-4-preview) for this branch. The rest of this guide describes version 0.4.0 on Runtime 3.
 
 ## Why this SDK

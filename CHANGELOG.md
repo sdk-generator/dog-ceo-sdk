@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Update [DTO imports](docs/OPERATIONS.md#dto-imports) for the Runtime 4 preview. Named types follow the schema and inline types follow the route.
 - Use the generated `Api` classes with a `Connector`. Pass grouped path variables in `BreedSubBreedPath` and catch `SDKRuntime\ApiException` for unknown breeds. See the [Runtime 4 breed and sub-breed example](docs/OPERATIONS.md#runtime-4-preview).
 
 ## [0.4.0]

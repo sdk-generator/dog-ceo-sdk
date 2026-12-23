@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace DogCeoSDK\DTO;
+namespace DogCeoSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
 

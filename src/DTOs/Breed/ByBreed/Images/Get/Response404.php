@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace DogCeoSDK\DTO;
+namespace DogCeoSDK\DTOs\Breed\ByBreed\Images\Get;
 
 use \SDKRuntime\Models\DTO;
 
-final class GetBreedBreedImagesResponse404 extends DTO
+final class Response404 extends DTO
 {
     public int $code;
 

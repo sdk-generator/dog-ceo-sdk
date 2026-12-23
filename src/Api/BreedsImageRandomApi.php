@@ -5,7 +5,7 @@ namespace DogCeoSDK\Api;
 
 use \UnexpectedValueException;
 use \DogCeoSDK\DogCeoSDK;
-use \DogCeoSDK\DTO\Random;
+use \DogCeoSDK\DTOs\Random;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;

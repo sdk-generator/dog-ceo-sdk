@@ -5,7 +5,8 @@ namespace DogCeoSDK\Api;
 
 use \UnexpectedValueException;
 use \DogCeoSDK\DogCeoSDK;
-use \DogCeoSDK\DTO\{GetBreedBreedImagesResponse404, Random};
+use \DogCeoSDK\DTOs\Random;
+use \DogCeoSDK\DTOs\Breed\ByBreed\Images\Get\Response404;
 use \DogCeoSDK\Path\BreedSubBreedPath;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -23,7 +24,7 @@ final class BreedImagesApi extends DogCeoSDK
             uri: '/breed/{breed}/images',
             path: new UriParams(['breed' => $breed]),
             auth: [],
-            responses: [200 => Random::class, 404 => GetBreedBreedImagesResponse404::class],
+            responses: [200 => Random::class, 404 => Response404::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
