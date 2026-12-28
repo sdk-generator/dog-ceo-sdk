@@ -10,16 +10,16 @@ use \DogCeoSDK\DTOs\Random;
 
 ## Runtime 4 preview
 
-For a random photo, pass the breed and sub-breed together in a typed path. Single path parameters still accept a scalar, as in `BreedImagesApi::getByBreed('hound', $connector)`.
+For a random photo, pass the breed and sub-breed together in a typed path. Single path parameters still accept a scalar, as in `\DogCeoSDK\Api\Breed\ByBreed\ImagesApi::getByBreed('hound', $connector)`.
 
 ```php
-use \DogCeoSDK\Api\BreedImagesRandomApi;
-use \DogCeoSDK\Path\BreedSubBreedPath;
+use \DogCeoSDK\Api\Breed\ByBreed\BySubBreed\Images\RandomApi as SubBreedRandomApi;
+use \DogCeoSDK\Path\Breed\ByBreed\BySubBreed\Images\Random as SubBreedPath;
 use \SDKRuntime\Connector;
 
-$connector = new Connector(BreedImagesRandomApi::SERVERS[0]['url'], http_errors: true);
-$path = new BreedSubBreedPath(['breed' => 'hound', 'subBreed' => 'afghan']);
-$photoUrl = BreedImagesRandomApi::getByBreedAndSubBreed($path, $connector)->message;
+$connector = new Connector(SubBreedRandomApi::SERVERS[0]['url'], http_errors: true);
+$path = new SubBreedPath(['breed' => 'hound', 'subBreed' => 'afghan']);
+$photoUrl = SubBreedRandomApi::getByBreedAndSubBreed($path, $connector)->message;
 ```
 
 See the [generated API classes](../src/Api) and [offline tests](../Tests/RecordedAnswersTest.php).

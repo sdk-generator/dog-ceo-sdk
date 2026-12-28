@@ -3,9 +3,12 @@ declare(strict_types=1);
 
 namespace SdkTests;
 
-use \DogCeoSDK\Api\{BreedImagesApi, BreedImagesRandomApi, BreedsImageRandomApi, BreedsListAllApi};
+use \DogCeoSDK\Api\Breed\ByBreed\ImagesApi;
+use \DogCeoSDK\Api\Breed\ByBreed\BySubBreed\Images\RandomApi as SubBreedRandomApi;
+use \DogCeoSDK\Api\Breeds\Image\RandomApi as BreedsRandomApi;
+use \DogCeoSDK\Api\Breeds\ListModel\AllApi;
 use \DogCeoSDK\DogCeoSDK;
-use \DogCeoSDK\Path\BreedSubBreedPath;
+use \DogCeoSDK\Path\Breed\ByBreed\BySubBreed\Images\Random as SubBreedPath;
 use \GuzzleHttp\Psr7\Response;
 use \PHPUnit\Framework\TestCase;
 use \Psr\Http\Message\RequestInterface;
@@ -40,14 +43,14 @@ final class RecordedAnswersTest extends TestCase
 
     public function testBreedsSubBreedsAndCounts(): void
     {
-        $pictures = BreedsImageRandomApi::getByCount(3, $this->connector)->message;
+        $pictures = BreedsRandomApi::getByCount(3, $this->connector)->message;
         self::assertIsArray($pictures);
         self::assertCount(3, $pictures);
-        self::assertIsArray(BreedImagesApi::getByBreed('hound', $this->connector)->message);
+        self::assertIsArray(ImagesApi::getByBreed('hound', $this->connector)->message);
 
-        $afghan = new BreedSubBreedPath(['breed' => 'hound', 'subBreed' => 'afghan']);
-        self::assertIsString(BreedImagesRandomApi::getByBreedAndSubBreed($afghan, $this->connector)->message);
-        self::assertSame('success', BreedsListAllApi::get($this->connector)->status);
+        $afghan = new SubBreedPath(['breed' => 'hound', 'subBreed' => 'afghan']);
+        self::assertIsString(SubBreedRandomApi::getByBreedAndSubBreed($afghan, $this->connector)->message);
+        self::assertSame('success', AllApi::get($this->connector)->status);
         self::assertSame([
             'GET https://dog.ceo/api/breeds/image/random/3',
             'GET https://dog.ceo/api/breed/hound/images',
@@ -59,7 +62,7 @@ final class RecordedAnswersTest extends TestCase
     public function testAnUnknownBreedIsAnApiException(): void
     {
         try {
-            BreedImagesApi::getByBreed('notabreed', $this->connector);
+            ImagesApi::getByBreed('notabreed', $this->connector);
             self::fail('a 404 is not a success');
         } catch (ApiException $error) {
             self::assertSame(404, $error->response->getStatusCode());

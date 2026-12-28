@@ -1,37 +1,40 @@
 <?php
 declare(strict_types=1);
 
-namespace DogCeoSDK\Api;
+namespace DogCeoSDK\Api\Breed\ByBreed\Images;
 
 use \UnexpectedValueException;
 use \DogCeoSDK\DogCeoSDK;
 use \DogCeoSDK\DTOs\Random;
+use \DogCeoSDK\Path\Breed\ByBreed\Images\Random\ByCount;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 
-final class BreedsImageRandomApi extends DogCeoSDK
+final class RandomApi extends DogCeoSDK
 {
-    public static function get(
+    public static function getByBreed(
+        string $breed,
         ?Connector $connector = null,
     ): Random {
         return self::call(
             method: Methods::GET,
-            uri: '/breeds/image/random',
+            uri: '/breed/{breed}/images/random',
+            path: new UriParams(['breed' => $breed]),
             auth: [],
             responses: [200 => Random::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
     }
 
-    public static function getByCount(
-        int $count,
+    public static function getByBreedAndCount(
+        ByCount $path,
         ?Connector $connector = null,
     ): Random {
         return self::call(
             method: Methods::GET,
-            uri: '/breeds/image/random/{count}',
-            path: new UriParams(['count' => $count]),
+            uri: '/breed/{breed}/images/random/{count}',
+            path: $path,
             auth: [],
             responses: [200 => Random::class],
             connector: self::connection($connector),
