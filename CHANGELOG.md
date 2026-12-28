@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0] — 2026-12-28
+
+- **Breaking change.** Regenerate [all 11 operations](docs/OPERATIONS.md#operation-index) with SDK Generator 6.0.0. This release requires SDK Runtime 5, SDK Client 0.2 and Typed Array 2.
+- Replace the previous configuration with `SDKRuntime\Connector` and import resources from `DogCeoSDK\Api`. See the [quick start](README.md#quick-start) and [upgrade notes](README.md#upgrading-from-040).
+- Update [DTO imports](docs/OPERATIONS.md#dto-imports). Named types follow the schema and inline types follow the route.
+- Use the generated `Api` classes with a `Connector`. Pass grouped path variables in `SubBreedPath` and catch `SDKRuntime\ApiException` for unknown breeds. See the [Runtime 5 breed and sub-breed example](docs/OPERATIONS.md#operation-example).
+
 ## [0.4.0]
 
 Regenerated the 11 operations from the same recorded contract with sdk-generator 4.0.0. Requires `sdk-generator/sdk-runtime ^3.0.0` and `sdk-generator/typed-array ^1.5.0`.

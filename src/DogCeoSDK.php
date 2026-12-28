@@ -1,18 +1,31 @@
 <?php
-
 declare(strict_types=1);
 
 namespace DogCeoSDK;
 
+use \InvalidArgumentException;
+use \LogicException;
+use \SDKRuntime\{ApiClient, Connector};
+
 abstract class DogCeoSDK
 {
-    public static function configure(Configuration $configuration): void
-    {
-        Client::configure($configuration);
-    }
+    use ApiClient;
 
-    protected static function client(): Client
+    public const array SERVERS = [
+        [
+            'url' => 'https://dog.ceo/api',
+        ],
+    ];
+
+    final protected static function connection(?Connector $connector, string|int|null $server = null): Connector
     {
-        return Client::current();
+        $connector ??= static::$connector ?? throw new LogicException('Connect the SDK first.');
+        if ($server !== null) {
+            $connector = $connector->server($server);
+        }
+        if (!$connector->http_errors) {
+            throw new InvalidArgumentException('Use http_errors: true to receive typed HTTP errors.');
+        }
+        return $connector;
     }
 }
