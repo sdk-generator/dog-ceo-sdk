@@ -11,87 +11,61 @@ All breeds and sub-breeds, and random or full lists of pictures for any breed, f
 
 > Unofficial. Not affiliated with, endorsed by or supported by Dog CEO or the Dog API. See [NOTICE.md](NOTICE.md).
 
-## Runtime 4 preview
-
-Import [`Random`](docs/OPERATIONS.md#dto-imports) from `DogCeoSDK\DTOs`.
-
-See the [Runtime 4 breed and sub-breed example](docs/OPERATIONS.md#runtime-4-preview) for this branch. The rest of this guide describes version 0.4.0 on Runtime 3.
-
-## Why this SDK
-
-- **Generated from real traffic.** The Dog API publishes no machine-readable description; the generator read an HTTP Archive of real calls and found the breed, the sub-breed and the count in the paths (`/breed/{breed}/{subBreed}/images/random/{count}`).
-- Free API without a key: install and call.
-- **Generated from a recorded browser session (HAR), never edited by hand.** `src/` is produced by [sdk-generator](https://github.com/sdk-generator/sdk-generator) from the HTTP Archive (HAR) of real calls described in [contract/SOURCE.md](contract/SOURCE.md), on top of the shared [sdk-runtime](https://github.com/sdk-generator/sdk-runtime): when the source changes you regenerate, you do not patch.
-- **Typed end to end.** The 11 operations take typed path parameters and return an answer DTO with a `message` and `status`. The message holds a URL, a list of URLs or a breed map depending on the operation.
-- **One way to fail.** An HTTP answer the contract does not declare as success is an `ApiException` that keeps the raw response and, when the API documents it, the decoded error as a model. Network failures keep their own type.
-- **Production controls included.** PSR-18 HTTP client (Guzzle by default), timeouts (30 s / 10 s by default), retries with `Retry-After`, redirect policy, middleware and per-environment servers, all in one `Configuration` object.
-
 ## Install
 
-PHP 8.4 or a later PHP 8 release.
+Version `0.5.0` requires PHP 8.4 or later. Composer installs [SDK Runtime 5](https://github.com/sdk-generator/sdk-runtime/tree/v5.0.0), [SDK Client](https://github.com/sdk-generator/sdk-client) and [Typed Array 2](https://github.com/sdk-generator/typed-array) with the SDK.
 
 ```bash
-composer require sdk-generator/dog-ceo-sdk
+composer require "sdk-generator/dog-ceo-sdk:^0.5.0"
 ```
 
 ## Quick start
+
+Fetch a random dog image URL. The public endpoint requires no API key.
 
 ```php
 <?php
 require __DIR__ . '/vendor/autoload.php';
 
-use DogCeoSDK\Breed\ByBreed\BySubBreed\Images\Random as SubBreedRandom;
-use DogCeoSDK\Breed\ByBreed\Images;
-use DogCeoSDK\Breeds\Image\Random;
-use DogCeoSDK\Configuration;
-use DogCeoSDK\DogCeoSDK;
-use DogCeoSDK\PathParams\Breed\ByBreed\BySubBreed\Images\Random as SubBreed;
+use \DogCeoSDK\Api\Breeds\Image\RandomApi;
+use \SDKRuntime\Connector;
 
-DogCeoSDK::configure(new Configuration());
+$connector = new Connector(RandomApi::SERVERS[0]['url'], http_errors: true);
 
-echo json_encode(Random::getByCount(3)->message), "\n";       // three random pictures
-echo json_encode(Images::get('hound')->message), "\n";        // every hound picture
-
-$afghan = new SubBreed(breed: 'hound', subBreed: 'afghan');
-echo json_encode(SubBreedRandom::get($afghan)->message), "\n";  // one Afghan hound
+$image = RandomApi::get(connector: $connector);
+echo $image->message, "\n";
 ```
 
-The same example is in [examples/quickstart.php](examples/quickstart.php). Every operation is listed in [docs/OPERATIONS.md](docs/OPERATIONS.md).
+Run [examples/quickstart.php](examples/quickstart.php) from a checkout after `composer install`. Browse the [operation index](docs/OPERATIONS.md#operation-index) for all 11 calls and their signatures.
 
-Required path values are passed to the `PathParams` constructor for operations with multiple path parameters. Operations with one path parameter accept its scalar value. See the [operations catalog](docs/OPERATIONS.md) for each signature.
+## Upgrading from 0.4.0
+
+The generated classes and method signatures have changed. The [previous guide](https://github.com/sdk-generator/dog-ceo-sdk/blob/v0.4.0/README.md) covers the earlier release.
+
+- Import resources from `DogCeoSDK\Api` and check the [DTO imports](docs/OPERATIONS.md#dto-imports). Named DTOs follow the schema hierarchy. Inline DTOs follow their route.
+- Replace `Configuration` with `SDKRuntime\Connector`. Pass `connector:` to keep accounts separate, or call `\DogCeoSDK\DogCeoSDK::connect($connector)` once to set a default for this SDK.
+- PHP checks native types on assignment. The runtime checks request constraints before sending. Extra JSON fields on a response DTO can appear in its next payload. Review them before reusing a response as input.
+
+See the [sub-breed example](docs/OPERATIONS.md#operation-example) for a request with two path parameters.
+
+## Handling errors
+
+Keep `http_errors: true` on the connector. Catch `SDKRuntime\ApiException` for HTTP errors and failed response decoding. Read the status with `$error->response->getStatusCode()`. When available, `$error->error` contains the decoded error. A request that fails model validation raises `SDKRuntime\Models\ValidationException` before any HTTP call.
 
 ## What it covers
 
-11 operations. The biggest areas:
+11 operations. The table lists the largest areas.
 
 | Area | Operations |
 | --- | --- |
 | `breed` | 7 |
 | `breeds` | 4 |
 
-## Handling errors
-
-```php
-use SDKGenerator\Runtime\ApiException;
-
-try {
-    // ... any call from the quick start
-} catch (ApiException $e) {
-    echo $e->response->status, "\n";   // the HTTP status
-    echo $e->response->body, "\n";     // the raw body, always kept
-    var_dump($e->error);                // the decoded error model, when the API documents one
-}
-```
-
-## Configuration
-
-`Configuration` is the only place to set anything: `baseUrl`, `securityCredentials`, `headers`, `timeout`, `connectTimeout`, `retryPolicy`, `redirectPolicy`, `middleware`, `httpClient` (any PSR-18 client), `serverVariables`. Use `Client::connect($configuration)` instead of the static facades when you need several independent connections.
-
 ## Good to know
 
 - Every answer is `{"message": ..., "status": "success"}`; `message` is a picture URL, a list of them or the breed map, depending on the call.
 - Generated from what the capture shows: an endpoint not used in it is not in the SDK.
-- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
+- The quick start was checked with a simulated HTTP response. Run it against a test account or development endpoint before using real data.
 
 ## Documentation
 

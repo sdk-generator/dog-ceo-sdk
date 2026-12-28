@@ -23,7 +23,7 @@
     "require": {
         "php": "^8.4",
         "sdk-generator/sdk-client": "^0.2.0",
-        "sdk-generator/sdk-runtime": "^4.0",
+        "sdk-generator/sdk-runtime": "^5.0",
         "sdk-generator/typed-array": "^2.0"
     },
     "replace": {
